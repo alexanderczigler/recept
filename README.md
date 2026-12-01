@@ -13,7 +13,7 @@ If you want to use it, feel free to fork the project. A tip is to host it in Git
 ## Running
 
 ```shell
-nvm install && npm use
+fnm use --install-if-missing
 npm install
 npm run dev -- --open
 ```
