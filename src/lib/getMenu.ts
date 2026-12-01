@@ -1,9 +1,9 @@
 import type { Menu } from './types/menu'
 
 const MENU: Menu = {
-  '2026-11-20': ['tacokväll'],
-  '2026-11-21': ['färdig-risotto', 'chana-daal'],
-  '2026-11-22': ['currykyckling', 'currykyckling']
+  '2026-12-02': ['pasta-pesto'],
+  '2026-12-03': ['tonfisksallad'],
+  '2026-12-04': ['tacopaj-med-creme-fraiche', 'tacopaj-med-creme-fraiche']
 }
 
 export function getMenu(): Menu {
