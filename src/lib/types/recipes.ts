@@ -26,6 +26,7 @@ export type Recipe =
   | 'linsgryta'
   | 'mapu-tofu'
   | 'mexicali'
+  | 'palak-paneer'
   | 'pasta-pesto'
   | 'pasta-tomatsås'
   | 'pestolasagne'
