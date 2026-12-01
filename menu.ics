@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//alexanderczigler.github.io//Middag//SV
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Middagsmeny
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:2026-12-02@alexanderczigler.github.io
+DTSTAMP:20261201T175949Z
+DTSTART;TZID=Europe/Stockholm:20261202T163000
+DTEND;TZID=Europe/Stockholm:20261202T180000
+SUMMARY:🥣 Pasta pesto med kyckling
+DESCRIPTION:Pasta pesto med kyckling: https://alexanderczigler.github.io/recept/recipe/pasta-pesto
+URL:https://alexanderczigler.github.io/recept/recipe/pasta-pesto
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03@alexanderczigler.github.io
+DTSTAMP:20261201T175949Z
+DTSTART;TZID=Europe/Stockholm:20261203T163000
+DTEND;TZID=Europe/Stockholm:20261203T180000
+SUMMARY:🥣 Tonfisksallad
+DESCRIPTION:Tonfisksallad: https://alexanderczigler.github.io/recept/recipe/tonfisksallad
+URL:https://alexanderczigler.github.io/recept/recipe/tonfisksallad
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-04@alexanderczigler.github.io
+DTSTAMP:20261201T175949Z
+DTSTART;TZID=Europe/Stockholm:20261204T163000
+DTEND;TZID=Europe/Stockholm:20261204T180000
+SUMMARY:🥣 Tacopaj med crème fraiche\, Tacopaj med crème fraiche
+DESCRIPTION:Tacopaj med crème fraiche: https://alexanderczigler.github.io/recept/recipe/tacopaj-med-creme-fraiche\nTacopaj med crème fraiche: https://alexanderczigler.github.io/recept/recipe/tacopaj-med-creme-fraiche
+END:VEVENT
+END:VCALENDAR
