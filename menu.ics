@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//alexanderczigler.github.io//Middag//SV
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Middagsmeny
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:2026-12-13@alexanderczigler.github.io
+DTSTAMP:20261212T152256Z
+DTSTART;TZID=Europe/Stockholm:20261213T163000
+DTEND;TZID=Europe/Stockholm:20261213T180000
+SUMMARY:🥣 Palak paneer med tomat och halloumi\, Palak paneer med tomat och halloumi
+DESCRIPTION:Palak paneer med tomat och halloumi: https://alexanderczigler.github.io/recept/recipe/palak-paneer\nPalak paneer med tomat och halloumi: https://alexanderczigler.github.io/recept/recipe/palak-paneer
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-15@alexanderczigler.github.io
+DTSTAMP:20261212T152256Z
+DTSTART;TZID=Europe/Stockholm:20261215T163000
+DTEND;TZID=Europe/Stockholm:20261215T180000
+SUMMARY:🥣 Färdiga köttbullar med mos
+DESCRIPTION:Färdiga köttbullar med mos: https://alexanderczigler.github.io/recept/recipe/färdiga-köttbullar-med-mos
+URL:https://alexanderczigler.github.io/recept/recipe/färdiga-köttbullar-med-mos
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-16@alexanderczigler.github.io
+DTSTAMP:20261212T152256Z
+DTSTART;TZID=Europe/Stockholm:20261216T163000
+DTEND;TZID=Europe/Stockholm:20261216T180000
+SUMMARY:🥣 Enkel fiskgryta med saffran
+DESCRIPTION:Enkel fiskgryta med saffran: https://alexanderczigler.github.io/recept/recipe/enkel-fiskgryta-med-saffran
+URL:https://alexanderczigler.github.io/recept/recipe/enkel-fiskgryta-med-saffran
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18@alexanderczigler.github.io
+DTSTAMP:20261212T152256Z
+DTSTART;TZID=Europe/Stockholm:20261218T163000
+DTEND;TZID=Europe/Stockholm:20261218T180000
+SUMMARY:🥣 Enkel och krämig italiensk kycklinggryta\, Enkel och krämig italiensk kycklinggryta
+DESCRIPTION:Enkel och krämig italiensk kycklinggryta: https://alexanderczigler.github.io/recept/recipe/italiensk-kycklinggryta\nEnkel och krämig italiensk kycklinggryta: https://alexanderczigler.github.io/recept/recipe/italiensk-kycklinggryta
+END:VEVENT
+END:VCALENDAR
