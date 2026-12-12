@@ -18,6 +18,6 @@
     "Häll av vattnet och mosa potatisen. Rör ner en klick smör och lite mjölk tills moset har en krämig konsistens.",
     "Smaka av moset med salt och vitpeppar. Servera med köttbullarna."
   ],
-  "sides": [],
+  "sides": ["Senap", "Ketchup", "Rårörda lingon"],
   "pantry": ["Mjölk", "Smör", "Salt", "Vitpeppar"]
 }
