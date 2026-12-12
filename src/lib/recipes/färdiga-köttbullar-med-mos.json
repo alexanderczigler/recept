@@ -1,0 +1,23 @@
+{
+  "title": "Färdiga köttbullar med mos",
+  "ingredients": [
+    {
+      "name": "Färdiga köttbullar",
+      "quantity": 400,
+      "unit": "g"
+    },
+    {
+      "name": "Potatis",
+      "quantity": 500,
+      "unit": "g"
+    }
+  ],
+  "instructions": [
+    "Skala potatisen och skär den i jämnstora bitar. Koka i lättsaltat vatten i ca 15–20 minuter tills den är mjuk.",
+    "Värm köttbullarna i en stekpanna med lite smör enligt anvisningen på förpackningen.",
+    "Häll av vattnet och mosa potatisen. Rör ner en klick smör och lite mjölk tills moset har en krämig konsistens.",
+    "Smaka av moset med salt och vitpeppar. Servera med köttbullarna."
+  ],
+  "sides": [],
+  "pantry": ["Mjölk", "Smör", "Salt", "Vitpeppar"]
+}

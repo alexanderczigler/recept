@@ -10,6 +10,7 @@ export type Recipe =
   | 'daal'
   | 'enkel-fiskgryta-med-saffran'
   | 'färdig-risotto'
+  | 'färdiga-köttbullar-med-mos'
   | 'gnocchi-köttfärssås'
   | 'grekisk-sallad'
   | 'gryta-med-bönor-chorizo-och-färskost'
