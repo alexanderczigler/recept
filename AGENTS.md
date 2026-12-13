@@ -29,7 +29,7 @@ CI (`.github/workflows/smoke-test.yaml`) runs `npm run lint`, `npm run build` an
 
 ## Commit messages
 
-Commit after each logical change (one commit per change, don't batch unrelated changes). Don't push unless asked.
+Commit after each logical change (one commit per change, don't batch unrelated changes). Push recipe and menu changes (the two common tasks below) when they're done. For anything else, don't push unless asked.
 
 Use context-based commits, not conventional commits (`feat:`/`fix:`/`chore:`). Prefix with the area touched, e.g.:
 
@@ -49,9 +49,10 @@ A frequent request is "add this recipe" with a link (typically ica.se or koket.s
    - Passerade and krossade tomater are always `förp`, never grams: they're sold in 390 g packs, so 390–400 g = 1 förp (round larger amounts up, e.g. 500 g = 2 förp).
    - Dried spices (gurkmeja, spiskummin, cayennepeppar, mald koriander, senapsfrön, ...) go in `pantry`, never `ingredients`, even when the source gives an amount. Put the amount in the instruction step instead, e.g. "Tillsätt 1 tsk gurkmeja och 1 krm cayennepeppar".
    - Buljongtärningar (e.g. `Grönsaksbuljongtärning`, `Fiskbuljongtärning`) go in `sides`, not `ingredients` or `pantry`, so the shopping list shows them without a unit. Put the amount in the instruction step instead, e.g. "Smula ner 1 grönsaksbuljongtärning".
-2. Pick a slug (kebab-case, matching existing filenames) and check it's not already taken — list `src/lib/recipes/` and make sure no file of that name (or an obvious near-duplicate recipe) already exists. Slugs almost never change once added, so this is a quick sanity check, not a big deal either way.
+   - Within one recipe, ingredient names, `pantry`/`sides` items and instruction steps must each be unique: the recipe page keys its `{#each}` blocks on those values, and a duplicate breaks the prerender in `npm run build`.
+2. Pick a slug (lowercase kebab-case from the Swedish title, keeping å/ä/ö, e.g. `färdiga-köttbullar-med-mos`) and check it's not already taken — list `src/lib/recipes/` and make sure no file of that name (or an obvious near-duplicate recipe) already exists. Slugs almost never change once added, so this is a quick sanity check, not a big deal either way.
 3. Create `src/lib/recipes/<slug>.json`, then run `npm run generate` and include the updated `src/lib/types/recipes.ts` in the same commit (see Commands above). If you can't run shell commands, say so in your reply so the user can run it — don't hand-edit `recipes.ts`.
-4. If you can run shell commands, run `npm run lint` and `npm run test`. If not, skip — CI will catch issues on push.
+4. If you can run shell commands, run `npm run format` (Prettier checks the recipe JSON too), then `npm run lint` and `npm run test`. If not, skip — CI will catch issues on push.
 5. Commit with a context-based message, e.g. `recipes: add wallenbergare`, and push.
 
 ## Common task: plan the menu
@@ -60,7 +61,8 @@ Requests like "planera in X på söndag" edit `MENU` in `src/lib/getMenu.ts`:
 
 1. Remove every date before today. Keep today and future dates, then add the new ones. This also keeps past dinners out of the shopping list, which sums every recipe in `MENU`.
 2. Match the request to an existing slug in `src/lib/recipes/`. If several recipes fit (e.g. two curry dishes), pick the closest and mention the alternatives in your reply.
-3. Run `npm run check` (it validates the slugs against `recipes.ts`) and commit as `menu: plan week`.
+   To cook a double batch (e.g. for leftovers), list the same slug twice on that day, e.g. `['palak-paneer', 'palak-paneer']`. The shopping list counts every listed recipe, so the quantities double, and the start page shows the recipe once with a count.
+3. Run `npm run check` (it validates the slugs against `recipes.ts`), commit as `menu: plan week`, and push.
 
 ## Architecture
 
@@ -78,6 +80,7 @@ Requests like "planera in X på söndag" edit `MENU` in `src/lib/getMenu.ts`:
     }
     ```
     `ingredients` are measured items (quantity + unit); `pantry` is staples used but not measured (salt, oil, spices); `sides` are optional serving suggestions.
+  - `docs/recipe-instruction-fixes.md` is a checklist of known errors in recipe instructions. Some items are marked **Decision needed**: ask the user about those instead of guessing.
   - `src/lib/getRecipes.ts` loads every recipe JSON via `import.meta.glob`; the slug is `module.default.slug` or falls back to the filename.
 - **Two different `Recipe` types — do not confuse them:**
   - `src/lib/types/recipe.ts` — the recipe **object** shape (ingredients, instructions, slug, title, ...).
