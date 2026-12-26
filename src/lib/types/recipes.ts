@@ -25,6 +25,7 @@ export type Recipe =
   | 'laxinoa'
   | 'laxokado'
   | 'linsgryta'
+  | 'linslasagne-med-zucchinisallad'
   | 'mapu-tofu'
   | 'mexicali'
   | 'palak-paneer'

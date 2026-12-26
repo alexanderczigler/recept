@@ -1,0 +1,29 @@
+{
+  "title": "Linslasagne med zucchinisallad",
+  "ingredients": [
+    { "name": "Kokta gröna linser", "quantity": 2, "unit": "förp" },
+    { "name": "Pastasås med sojaprotein", "quantity": 2, "unit": "förp" },
+    { "name": "Lasagneplattor", "quantity": 12, "unit": "st" },
+    {
+      "name": "Sojabaserad fraiche med chili & paprika",
+      "quantity": 2,
+      "unit": "dl"
+    },
+    { "name": "Sojabaserad fraiche", "quantity": 2, "unit": "dl" },
+    { "name": "Citron", "quantity": 0.5, "unit": "st" },
+    { "name": "Rödlök", "quantity": 0.5, "unit": "st" },
+    { "name": "Miniplommontomater", "quantity": 250, "unit": "g" },
+    { "name": "Zucchini", "quantity": 1, "unit": "st" },
+    { "name": "Persilja", "quantity": 0.5, "unit": "krukor" }
+  ],
+  "instructions": [
+    "Sätt ugnen på 200 grader.",
+    "Häll linserna i ett durkslag och skölj dem i kallt vatten. Koka upp dem i en kastrull tillsammans med pastasåserna.",
+    "Varva sås, lasagneplattor och fraicherna i en ugnsform, ca 22x30 cm. Grädda mitt i ugnen i ca 20 minuter eller tills lasagneplattorna är mjuka.",
+    "Zucchinisallad: Blanda 1 msk rapsolja med saften från citronen och 1/2 msk dijonsenap.",
+    "Skala och skiva rödlöken tunt. Dela tomaterna.",
+    "Hyvla zucchinin med mandolin eller potatisskalare och hacka persiljan. Blanda lök, tomater, zucchini, persilja och dressing till en sallad och smaka av med salt och svartpeppar.",
+    "Servera lasagnen med zucchinisalladen."
+  ],
+  "pantry": ["Rapsolja", "Dijonsenap", "Salt", "Svartpeppar"]
+}
