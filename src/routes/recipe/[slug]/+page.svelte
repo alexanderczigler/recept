@@ -107,7 +107,7 @@
   }
 
   .wake-lock-button.active {
-    color: white;
+    color: var(--color-primary-content);
     background: var(--link-color);
   }
 
@@ -146,7 +146,7 @@
     content: counter(item);
     background: var(--counter-color);
     border-radius: 100%;
-    color: white;
+    color: var(--color-accent-content);
     width: 1.2em;
     text-align: center;
     display: inline-block;
