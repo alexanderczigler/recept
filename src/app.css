@@ -1,72 +1,121 @@
 @import 'tailwindcss';
 
+@plugin 'daisyui' {
+  themes: false;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'middag';
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f5f5f5;
+  --color-base-200: #efefef;
+  --color-base-300: #e0e0e0;
+  --color-base-content: #000000;
+  --color-primary: #004d80;
+  --color-primary-content: #ffffff;
+  --color-secondary: #327099;
+  --color-secondary-content: #ffffff;
+  --color-accent: #add8e6;
+  --color-accent-content: #002e4d;
+  --color-neutral: #1f2937;
+  --color-neutral-content: #f3f4f6;
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+  --color-success: #16a34a;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'middag-dark';
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0f1117;
+  --color-base-200: #1a1d27;
+  --color-base-300: #252a37;
+  --color-base-content: #e2e8f0;
+  --color-primary: #60a5fa;
+  --color-primary-content: #0f1117;
+  --color-secondary: #a5b4fc;
+  --color-secondary-content: #0f1117;
+  --color-accent: #0369a1;
+  --color-accent-content: #e2e8f0;
+  --color-neutral: #2a2f3d;
+  --color-neutral-content: #e2e8f0;
+  --color-info: #38bdf8;
+  --color-info-content: #0f1117;
+  --color-success: #4ade80;
+  --color-success-content: #0f1117;
+  --color-warning: #fbbf24;
+  --color-warning-content: #0f1117;
+  --color-error: #f87171;
+  --color-error-content: #0f1117;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Legacy variables still used by pages that haven't been restyled yet. */
 :root {
   --font-sans: 'Nunito', sans-serif;
-  --background-color: #f5f5f5;
-  --nav-bg-color: #efefef;
-  --text-color: #000000;
-  --text-meta-color: rgba(0, 77, 128, 0.6);
-  --h1-color: #004d80;
-  --h2-color: #195e8c;
-  --h3-color: #327099;
-  --link-color: #004d80;
-  --link-hover-color: #002e4d;
-  --counter-color: lightblue;
+  --link-color: var(--color-primary);
+  --link-hover-color: color-mix(in oklab, var(--color-primary) 70%, var(--color-base-content));
+  --counter-color: var(--color-accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background-color: #0f1117;
-    --nav-bg-color: #1a1d27;
-    --text-color: #e2e8f0;
-    --text-meta-color: rgba(147, 197, 253, 0.7);
-    --h1-color: #7dd3fc;
-    --h2-color: #93c5fd;
-    --h3-color: #a5b4fc;
-    --link-color: #60a5fa;
-    --link-hover-color: #93c5fd;
-    --counter-color: #0369a1;
+/* In a layer so daisyUI components and Tailwind utilities can override them. */
+@layer base {
+  body {
+    font-family: var(--font-sans), sans-serif;
+    margin: 0 auto;
   }
-}
 
-body {
-  background-color: var(--background-color);
-  color: var(--text-color);
-  font-family: var(--font-sans), sans-serif;
-  margin: 0 auto;
-}
+  content a {
+    color: var(--link-color);
+  }
 
-a {
-  color: var(--link-color);
-}
+  content a:hover {
+    color: var(--link-hover-color);
+  }
 
-a:hover {
-  color: var(--link-hover-color);
-}
+  h1 {
+    @apply text-primary m-4 text-4xl font-bold;
+  }
 
-h1 {
-  @apply m-4 text-4xl font-bold;
-  color: var(--h1-color);
-}
+  h2 {
+    @apply text-primary m-4 text-2xl font-bold;
+  }
 
-h2 {
-  @apply m-4 text-2xl font-bold;
-  color: var(--h2-color);
-}
+  h3 {
+    @apply text-secondary m-4 text-xl font-bold;
+  }
 
-h3 {
-  @apply m-4 text-xl font-bold;
-  color: var(--h3-color);
-}
+  ul {
+    @apply m-4;
+  }
 
-ul {
-  @apply m-4;
-}
+  p {
+    @apply m-4;
+  }
 
-p {
-  @apply m-4;
-}
-
-content {
-  @apply m-4;
+  content {
+    @apply m-4;
+  }
 }

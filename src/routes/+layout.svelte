@@ -10,51 +10,32 @@
 </script>
 
 <main>
-  <ul class="menu">
-    <li>
-      <a href={resolve('/')} class:active={$page.route.id === '/'}>Meny</a>
-    </li>
-    <li>
-      <a href={resolve('/shoppingList')} class:active={$page.route.id === '/shoppingList'}
-        >Veckohandling</a
-      >
-    </li>
-    <li>
-      <a href={resolve('/recipe')} class:active={$page.route.id?.startsWith('/recipe')}>Recept</a>
-    </li>
-    <li>
-      <a href={resolve('/menu.ics')} data-sveltekit-reload title="Kalender" aria-label="Kalender"
-        >📅</a
-      >
-    </li>
-  </ul>
+  <nav class="bg-base-200">
+    <ul
+      class="menu menu-horizontal m-0 w-full flex-nowrap justify-evenly [--menu-active-bg:var(--color-primary)] [--menu-active-fg:var(--color-primary-content)]"
+    >
+      <li>
+        <a href={resolve('/')} class:menu-active={$page.route.id === '/'}>Meny</a>
+      </li>
+      <li>
+        <a href={resolve('/shoppingList')} class:menu-active={$page.route.id === '/shoppingList'}
+          >Veckohandling</a
+        >
+      </li>
+      <li>
+        <a href={resolve('/recipe')} class:menu-active={$page.route.id?.startsWith('/recipe')}
+          >Recept</a
+        >
+      </li>
+      <li>
+        <a href={resolve('/menu.ics')} data-sveltekit-reload title="Kalender" aria-label="Kalender"
+          >📅</a
+        >
+      </li>
+    </ul>
+  </nav>
 
   <content>
     {@render children()}
   </content>
 </main>
-
-<style>
-  @reference "../app.css";
-
-  ul.menu {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: space-evenly;
-    align-items: baseline;
-    align-content: stretch;
-    background-color: var(--nav-bg-color);
-
-    @apply m-0;
-  }
-
-  ul.menu li {
-    list-style-type: none;
-    margin: 1em 0;
-  }
-
-  ul.menu a.active {
-    font-weight: bold;
-  }
-</style>
