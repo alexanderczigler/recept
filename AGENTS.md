@@ -23,13 +23,15 @@ npm run generate             # regenerate src/lib/types/recipes.ts from src/lib/
 npm run smoke-test           # lint + build + test
 ```
 
+If `node`/`npm`/`npx` aren't found in a non-interactive shell, fnm isn't loaded: prefix commands with `eval "$(fnm env)" && fnm use &&`.
+
 Run a single test file with `npx vitest run path/to/file.test.ts`. Test files live alongside source, matched by `src/**/*.{test,spec}.{js,ts}` (vite.config.ts), e.g. `src/lib/getStaples.test.ts`.
 
 CI (`.github/workflows/smoke-test.yaml`) runs `npm run lint`, `npm run build` and `npm run test` on every PR. Pushes to `main` (`.github/workflows/deploy.yaml`) run `npm run generate`, `npm run lint` and `npm run build`, then force-push the `build/` output to the `gh-pages` branch. That keeps the deployed site correct, but the regenerated `recipes.ts` is never committed back to `main` — so whenever a recipe is added, renamed or removed, run `npm run generate` and commit the updated `src/lib/types/recipes.ts` together with the recipe. Otherwise the checked-in slug union goes stale and `npm run check` fails as soon as `getMenu.ts` references the new slug.
 
 ## Commit messages
 
-Commit after each logical change (one commit per change, don't batch unrelated changes). Don't push unless asked.
+Commit after each logical change (one commit per change, don't batch unrelated changes). You may push to `main` when it makes sense (e.g. after a recipe or menu change) — remember every push to `main` deploys the live site.
 
 Use context-based commits, not conventional commits (`feat:`/`fix:`/`chore:`). Prefix with the area touched, e.g.:
 
@@ -53,6 +55,8 @@ A frequent request is "add this recipe" with a link (typically ica.se or koket.s
 3. Create `src/lib/recipes/<slug>.json`, then run `npm run generate` and include the updated `src/lib/types/recipes.ts` in the same commit (see Commands above). If you can't run shell commands, say so in your reply so the user can run it — don't hand-edit `recipes.ts`.
 4. If you can run shell commands, run `npm run lint` and `npm run test`. If not, skip — CI will catch issues on push.
 5. Commit with a context-based message, e.g. `recipes: add wallenbergare`, and push.
+
+`docs/recipe-instruction-fixes.md` is a checklist of known inconsistencies in existing recipes. When fixing one, tick its box in the same commit; items marked **Decision needed** need the user's answer first.
 
 ## Common task: plan the menu
 
@@ -86,7 +90,7 @@ Requests like "planera in X på söndag" edit `MENU` in `src/lib/getMenu.ts`:
 - **Routes** (SvelteKit, fully prerendered — `prerender = true` and `trailingSlash = 'always'` set globally in `src/routes/+layout.ts`, static adapter with `404.html` fallback):
   - `/` — weekly menu, splits "today" vs. upcoming by matching `Menu` dates against the current date.
   - `/recipe` — full recipe index; `/recipe/[slug]` — single recipe detail (`entries()` in `+page.ts` enumerates all slugs for prerendering).
-  - `/shoppingList` — derived view: walks every slug referenced in `Menu`, sums ingredient quantities across recipes (matched by lowercased name + unit), dedupes `pantry`/`sides` lists across recipes, and appends the `getStaples()` list. Section headings: Ingredienser, Från skafferiet (`pantry`), Valfria tillbehör (`sides`), Alltid hemma (staples).
+  - `/shoppingList` — derived view: walks every slug referenced in `Menu` (unknown slugs are silently skipped), sums ingredient quantities across recipes (matched by lowercased name + unit — same name with a different unit shows up as two lines), dedupes `pantry`/`sides` lists across recipes, and appends the `getStaples()` list. Section headings: Ingredienser, Från skafferiet (`pantry`), Valfria tillbehör (`sides`), Alltid hemma (staples).
   - `/menu.ics` — prerendered iCalendar feed of `Menu` (one event per day, 16:30–18:00 Europe/Stockholm, linking to each recipe). It overrides `trailingSlash = 'never'` so the file keeps its name, and builds recipe links from a hardcoded `CANONICAL_BASE_URL` rather than `BASE_PATH` — update that constant if you deploy elsewhere.
-- **Styling**: Tailwind CSS v4 via `@tailwindcss/vite`. Component `<style>` blocks that use Tailwind utilities need `@reference "<path-to>/app.css";` at the top (Svelte scoped styles don't see Tailwind by default).
+- **Styling**: Tailwind CSS v4 via `@tailwindcss/vite`, configured in `src/app.css` (`@import 'tailwindcss'` plus CSS variables for theme/dark mode); `tailwind.config.ts` and `postcss.config.js` are unused leftovers. Component `<style>` blocks that use Tailwind utilities need `@reference "<path-to>/app.css";` at the top (Svelte scoped styles don't see Tailwind by default).
 - **Base path**: `svelte.config.js` reads `BASE_PATH` from the environment for `kit.paths.base`, so deploys under a subpath are supported; use the `resolve()` helper from `$app/paths` for internal links rather than hardcoding `/...` hrefs.
