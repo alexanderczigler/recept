@@ -32,6 +32,7 @@
     "@types/json-schema": "7.0.15",
     "@types/node": "26.6.6",
     "autoprefixer": "10.6.2",
+    "daisyui": "5.8.3",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-svelte": "3.23.1",
     "globals": "17.13.0",
