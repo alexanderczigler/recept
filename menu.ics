@@ -1,0 +1,124 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//alexanderczigler.github.io//Middag//SV
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Middagsmeny
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+BEGIN:VEVENT
+UID:2026-12-17@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261217T163000
+DTEND;TZID=Europe/Stockholm:20261217T180000
+SUMMARY:🥣 Daal på röda linser
+DESCRIPTION:Daal på röda linser: https://alexanderczigler.github.io/recept/recipe/daal
+URL:https://alexanderczigler.github.io/recept/recipe/daal
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261218T163000
+DTEND;TZID=Europe/Stockholm:20261218T180000
+SUMMARY:🥣 Enkel och krämig italiensk kycklinggryta\, Enkel och krämig italiensk kycklinggryta
+DESCRIPTION:Enkel och krämig italiensk kycklinggryta: https://alexanderczigler.github.io/recept/recipe/italiensk-kycklinggryta\nEnkel och krämig italiensk kycklinggryta: https://alexanderczigler.github.io/recept/recipe/italiensk-kycklinggryta
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-19@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261219T163000
+DTEND;TZID=Europe/Stockholm:20261219T180000
+SUMMARY:🥣 Pokebowl
+DESCRIPTION:Pokebowl: https://alexanderczigler.github.io/recept/recipe/pokebowl
+URL:https://alexanderczigler.github.io/recept/recipe/pokebowl
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-20@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261220T163000
+DTEND;TZID=Europe/Stockholm:20261220T180000
+SUMMARY:🥣 Tacokväll
+DESCRIPTION:Tacokväll: https://alexanderczigler.github.io/recept/recipe/tacokväll
+URL:https://alexanderczigler.github.io/recept/recipe/tacokväll
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-21@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261221T163000
+DTEND;TZID=Europe/Stockholm:20261221T180000
+SUMMARY:🥣 Krämig lax
+DESCRIPTION:Krämig lax: https://alexanderczigler.github.io/recept/recipe/krämig-lax
+URL:https://alexanderczigler.github.io/recept/recipe/krämig-lax
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261222T163000
+DTEND;TZID=Europe/Stockholm:20261222T180000
+SUMMARY:🥣 Linsgryta med kokosmjölk
+DESCRIPTION:Linsgryta med kokosmjölk: https://alexanderczigler.github.io/recept/recipe/linsgryta
+URL:https://alexanderczigler.github.io/recept/recipe/linsgryta
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261223T163000
+DTEND;TZID=Europe/Stockholm:20261223T180000
+SUMMARY:🥣 Pasta pesto med kyckling
+DESCRIPTION:Pasta pesto med kyckling: https://alexanderczigler.github.io/recept/recipe/pasta-pesto
+URL:https://alexanderczigler.github.io/recept/recipe/pasta-pesto
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-24@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261224T163000
+DTEND;TZID=Europe/Stockholm:20261224T180000
+SUMMARY:🥣 Bouillabaisse
+DESCRIPTION:Bouillabaisse: https://alexanderczigler.github.io/recept/recipe/bouillabaisse
+URL:https://alexanderczigler.github.io/recept/recipe/bouillabaisse
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-25@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261225T163000
+DTEND;TZID=Europe/Stockholm:20261225T180000
+SUMMARY:🥣 Tom kha gai med tofu
+DESCRIPTION:Tom kha gai med tofu: https://alexanderczigler.github.io/recept/recipe/tom-kha-gai
+URL:https://alexanderczigler.github.io/recept/recipe/tom-kha-gai
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-26@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261226T163000
+DTEND;TZID=Europe/Stockholm:20261226T180000
+SUMMARY:🥣 Halloumi med potatis\, tzatziki
+DESCRIPTION:Halloumi med potatis\, tzatziki: https://alexanderczigler.github.io/recept/recipe/halloumi-potatis-tzatziki
+URL:https://alexanderczigler.github.io/recept/recipe/halloumi-potatis-tzatziki
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261228T163000
+DTEND;TZID=Europe/Stockholm:20261228T180000
+SUMMARY:🥣 Linslasagne med zucchinisallad
+DESCRIPTION:Linslasagne med zucchinisallad: https://alexanderczigler.github.io/recept/recipe/linslasagne-med-zucchinisallad
+URL:https://alexanderczigler.github.io/recept/recipe/linslasagne-med-zucchinisallad
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-30@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20261230T163000
+DTEND;TZID=Europe/Stockholm:20261230T180000
+SUMMARY:🥣 Pokebowl
+DESCRIPTION:Pokebowl: https://alexanderczigler.github.io/recept/recipe/pokebowl
+URL:https://alexanderczigler.github.io/recept/recipe/pokebowl
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01@alexanderczigler.github.io
+DTSTAMP:20261227T145609Z
+DTSTART;TZID=Europe/Stockholm:20270101T163000
+DTEND;TZID=Europe/Stockholm:20270101T180000
+SUMMARY:🥣 Broccoligratäng
+DESCRIPTION:Broccoligratäng: https://alexanderczigler.github.io/recept/recipe/broccoligratäng
+URL:https://alexanderczigler.github.io/recept/recipe/broccoligratäng
+END:VEVENT
+END:VCALENDAR
