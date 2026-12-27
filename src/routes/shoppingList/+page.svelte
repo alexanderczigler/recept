@@ -66,89 +66,103 @@
 
 <h1>Veckohandling</h1>
 
-<h2>Ingredienser</h2>
-{#if ingredients.length > 0}
-  <ul class="shopping-list">
-    {#each ingredients as { name, quantity, unit } (`${name}|${unit}`)}
-      <li class="shopping-item">
-        <label>
-          <input type="checkbox" on:change={() => toggleChecked(`${name}|${unit}`)} />
-          <span class:checked={checkedItems.has(`${name}|${unit}`)}>
-            {name}
-            <span class="quantity-unit">
-              ({quantity}
-              {unit})
-            </span>
-          </span>
-        </label>
-      </li>
-    {/each}
-  </ul>
-{:else}
-  <p>Inga ingredienser hittades för veckomenyn.</p>
-{/if}
+<section class="card bg-base-200 m-4">
+  <div class="card-body">
+    <h2 class="card-title m-0">Ingredienser</h2>
+    {#if ingredients.length > 0}
+      <ul class="m-0 space-y-2 capitalize">
+        {#each ingredients as { name, quantity, unit } (`${name}|${unit}`)}
+          <li>
+            <label class="flex cursor-pointer items-center gap-3">
+              <input
+                type="checkbox"
+                class="checkbox checkbox-sm checkbox-primary"
+                on:change={() => toggleChecked(`${name}|${unit}`)}
+              />
+              <span class:checked={checkedItems.has(`${name}|${unit}`)}>
+                {name}
+                <span class="lowercase opacity-70">
+                  ({quantity}
+                  {unit})
+                </span>
+              </span>
+            </label>
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <p class="m-0">Inga ingredienser hittades för veckomenyn.</p>
+    {/if}
+  </div>
+</section>
 
-<h2>Från skafferiet</h2>
-<ul class="pantry">
-  {#each pantry as item (item)}
-    <li class="pantry-item">
-      <label>
-        <input type="checkbox" on:change={() => toggleChecked(item)} />
-        {item}
-      </label>
-    </li>
-  {/each}
-</ul>
+<section class="card bg-base-200 m-4">
+  <div class="card-body">
+    <h2 class="card-title m-0">Från skafferiet</h2>
+    <ul class="m-0 space-y-2 capitalize">
+      {#each pantry as item (item)}
+        <li>
+          <label class="flex cursor-pointer items-center gap-3">
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-primary"
+              on:change={() => toggleChecked(item)}
+            />
+            <span class:checked={checkedItems.has(item)}>{item}</span>
+          </label>
+        </li>
+      {/each}
+    </ul>
+  </div>
+</section>
 
-<h2>Valfria tillbehör</h2>
-<ul class="sides">
-  {#each sides as item (item)}
-    <li class="sides-item">
-      <label>
-        <input type="checkbox" on:change={() => toggleChecked(item)} />
-        {item}
-      </label>
-    </li>
-  {/each}
-</ul>
+<section class="card bg-base-200 m-4">
+  <div class="card-body">
+    <h2 class="card-title m-0">Valfria tillbehör</h2>
+    <ul class="m-0 space-y-2 capitalize">
+      {#each sides as item (item)}
+        <li>
+          <label class="flex cursor-pointer items-center gap-3">
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-primary"
+              on:change={() => toggleChecked(item)}
+            />
+            <span class:checked={checkedItems.has(item)}>{item}</span>
+          </label>
+        </li>
+      {/each}
+    </ul>
+  </div>
+</section>
 
-<h2>Alltid hemma</h2>
-<ul class="staples">
-  {#each staples as item (item)}
-    <li class="staples-item">
-      <label>
-        <input type="checkbox" on:change={() => toggleChecked(item)} />
-        {item}
-      </label>
-    </li>
-  {/each}
-</ul>
+<section class="card bg-base-200 m-4">
+  <div class="card-body">
+    <h2 class="card-title m-0">Alltid hemma</h2>
+    <ul class="m-0 space-y-2">
+      {#each staples as item (item)}
+        <li>
+          <label class="flex cursor-pointer items-center gap-3">
+            <input
+              type="checkbox"
+              class="checkbox checkbox-sm checkbox-primary"
+              on:change={() => toggleChecked(item)}
+            />
+            <span class:checked={checkedItems.has(item)}>{item}</span>
+          </label>
+        </li>
+      {/each}
+    </ul>
+  </div>
+</section>
 
-<button class="copy" on:click={copyMarkdown}>
+<button class="btn btn-outline btn-sm btn-primary m-4" on:click={copyMarkdown}>
   {copied ? 'Kopierat!' : 'Kopiera markdown'}
 </button>
 
 <style>
-  @reference "../../app.css";
-
-  .copy {
-    color: var(--link-color);
-    cursor: pointer;
-
-    @apply mt-6 rounded border px-3 py-1;
-  }
-
-  .copy:hover {
-    color: var(--link-hover-color);
-  }
-
-  .pantry,
-  .shopping-list,
-  .sides {
-    text-transform: capitalize;
-  }
-
-  .quantity-unit {
-    text-transform: lowercase;
+  .checked {
+    text-decoration: line-through;
+    opacity: 0.5;
   }
 </style>

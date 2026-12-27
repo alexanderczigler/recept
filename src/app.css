@@ -1,72 +1,123 @@
 @import 'tailwindcss';
 
+@plugin 'daisyui' {
+  themes: false;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'middag';
+  default: true;
+  color-scheme: light;
+  --color-base-100: oklch(96.8% 0.007 247.896); /* slate-100 */
+  --color-base-200: oklch(92.9% 0.013 255.508); /* slate-200 */
+  --color-base-300: oklch(86.9% 0.022 252.894); /* slate-300 */
+  --color-base-content: oklch(12.9% 0.042 264.695); /* slate-950 */
+  --color-primary: oklch(39.1% 0.09 240.876); /* sky-900 */
+  --color-primary-content: oklch(97.7% 0.013 236.62); /* sky-50 */
+  --color-secondary: oklch(50% 0.134 242.749); /* sky-700 */
+  --color-secondary-content: oklch(97.7% 0.013 236.62); /* sky-50 */
+  --color-accent: oklch(90.1% 0.058 230.902); /* sky-200 */
+  --color-accent-content: oklch(39.1% 0.09 240.876); /* sky-900 */
+  --color-neutral: oklch(27.9% 0.041 260.031); /* slate-800 */
+  --color-neutral-content: oklch(96.8% 0.007 247.896); /* slate-100 */
+  --color-heading-2: oklch(44.3% 0.11 240.79); /* sky-800 */
+  --color-link-hover: oklch(29.3% 0.066 243.157); /* sky-950 */
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+  --color-success: #16a34a;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'middag-dark';
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: oklch(20.8% 0.042 265.755); /* slate-900 */
+  --color-base-200: oklch(27.9% 0.041 260.031); /* slate-800 */
+  --color-base-300: oklch(37.2% 0.044 257.287); /* slate-700 */
+  --color-base-content: oklch(92.9% 0.013 255.508); /* slate-200 */
+  --color-primary: oklch(82.8% 0.111 230.318); /* sky-300 */
+  --color-primary-content: oklch(29.3% 0.066 243.157); /* sky-950 */
+  --color-secondary: oklch(68.5% 0.169 237.323); /* sky-500 */
+  --color-secondary-content: oklch(29.3% 0.066 243.157); /* sky-950 */
+  --color-accent: oklch(44.3% 0.11 240.79); /* sky-800 */
+  --color-accent-content: oklch(97.7% 0.013 236.62); /* sky-50 */
+  --color-neutral: oklch(37.2% 0.044 257.287); /* slate-700 */
+  --color-neutral-content: oklch(96.8% 0.007 247.896); /* slate-100 */
+  --color-heading-2: oklch(74.6% 0.16 232.661); /* sky-400 */
+  --color-link-hover: oklch(90.1% 0.058 230.902); /* sky-200 */
+  --color-info: #38bdf8;
+  --color-info-content: #0f1117;
+  --color-success: #4ade80;
+  --color-success-content: #0f1117;
+  --color-warning: #fbbf24;
+  --color-warning-content: #0f1117;
+  --color-error: #f87171;
+  --color-error-content: #0f1117;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Shades follow Tailwind's sky (blues) and slate (greys) scales; the dark theme mirrors the light one. */
 :root {
   --font-sans: 'Nunito', sans-serif;
-  --background-color: #f5f5f5;
-  --nav-bg-color: #efefef;
-  --text-color: #000000;
-  --text-meta-color: rgba(0, 77, 128, 0.6);
-  --h1-color: #004d80;
-  --h2-color: #195e8c;
-  --h3-color: #327099;
-  --link-color: #004d80;
-  --link-hover-color: #002e4d;
-  --counter-color: lightblue;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background-color: #0f1117;
-    --nav-bg-color: #1a1d27;
-    --text-color: #e2e8f0;
-    --text-meta-color: rgba(147, 197, 253, 0.7);
-    --h1-color: #7dd3fc;
-    --h2-color: #93c5fd;
-    --h3-color: #a5b4fc;
-    --link-color: #60a5fa;
-    --link-hover-color: #93c5fd;
-    --counter-color: #0369a1;
+/* In a layer so daisyUI components and Tailwind utilities can override them. */
+@layer base {
+  body {
+    font-family: var(--font-sans), sans-serif;
+    margin: 0 auto;
   }
-}
 
-body {
-  background-color: var(--background-color);
-  color: var(--text-color);
-  font-family: var(--font-sans), sans-serif;
-  margin: 0 auto;
-}
+  content a {
+    color: var(--color-primary);
+  }
 
-a {
-  color: var(--link-color);
-}
+  content a:hover {
+    color: var(--color-link-hover);
+  }
 
-a:hover {
-  color: var(--link-hover-color);
-}
+  h1 {
+    @apply text-primary m-4 text-4xl font-bold;
+  }
 
-h1 {
-  @apply m-4 text-4xl font-bold;
-  color: var(--h1-color);
-}
+  h2 {
+    @apply m-4 text-2xl font-bold;
+    color: var(--color-heading-2);
+  }
 
-h2 {
-  @apply m-4 text-2xl font-bold;
-  color: var(--h2-color);
-}
+  h3 {
+    @apply text-secondary m-4 text-xl font-bold;
+  }
 
-h3 {
-  @apply m-4 text-xl font-bold;
-  color: var(--h3-color);
-}
+  ul {
+    @apply m-4;
+  }
 
-ul {
-  @apply m-4;
-}
+  p {
+    @apply m-4;
+  }
 
-p {
-  @apply m-4;
-}
-
-content {
-  @apply m-4;
+  content {
+    @apply m-4;
+  }
 }
