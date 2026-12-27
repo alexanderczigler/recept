@@ -1,5 +1,5 @@
-import type { Recipe } from '$lib/types/recipe'
-import { getRecipes } from '$lib/getRecipes'
+import type { Recipe } from '#lib/types/recipe.ts'
+import { getRecipes } from '#lib/getRecipes.ts'
 
 export async function entries() {
   const recipes = await getRecipes()

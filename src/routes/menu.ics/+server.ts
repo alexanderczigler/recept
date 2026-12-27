@@ -1,5 +1,5 @@
-import { getMenu } from '$lib/getMenu'
-import { getRecipes } from '$lib/getRecipes'
+import { getMenu } from '#lib/getMenu.ts'
+import { getRecipes } from '#lib/getRecipes.ts'
 import type { RequestHandler } from './$types'
 
 export const prerender = true

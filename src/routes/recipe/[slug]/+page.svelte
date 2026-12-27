@@ -30,6 +30,7 @@
 
   onDestroy(() => {
     if (typeof document === 'undefined') return
+
     document.removeEventListener('visibilitychange', handleVisibilityChange)
     wakeLock?.release()
   })

@@ -1,17 +1,17 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import type { Recipe } from '$lib/types/recipe'
+  import type { Recipe } from '#lib/types/recipe.ts'
   import type { PageData } from './$types'
 
   const { data }: { data: PageData } = $props()
-
   let query = $state('')
-
   const sorted = $derived([...data.recipes].sort((a, b) => a.title.localeCompare(b.title, 'sv')))
 
   const filtered = $derived.by(() => {
     const q = query.trim().toLowerCase()
+
     if (!q) return sorted
+
     return sorted.filter(
       (recipe) =>
         recipe.title.toLowerCase().includes(q) ||
@@ -47,7 +47,7 @@
         {#each recipes as recipe (recipe.slug)}
           <li>
             <a
-              href={resolve(`/recipe/${recipe.slug}`)}
+              href={resolve('/recipe/[slug]', { slug: recipe.slug as string })}
               class="list-row text-base-content hover:bg-base-300 items-center"
             >
               <span class="list-col-grow text-primary font-bold">{recipe.title}</span>
