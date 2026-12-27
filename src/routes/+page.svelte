@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import type { Recipe } from '$lib/types/recipe'
+  import type { Recipe } from '#lib/types/recipe.ts'
   import type { PageData } from './$types'
   import { SvelteMap } from 'svelte/reactivity'
 

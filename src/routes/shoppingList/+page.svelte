@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Ingredient } from '$lib/types/ingredient'
+  import type { Ingredient } from '#lib/types/ingredient.ts'
   import { SvelteSet } from 'svelte/reactivity'
   import type { PageData } from './$types'
 

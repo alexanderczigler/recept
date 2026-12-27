@@ -1,8 +1,8 @@
-import { getMenu } from '$lib/getMenu'
-import { getRecipes } from '$lib/getRecipes'
-import { getStaples } from '$lib/getStaples'
-import type { Ingredient } from '$lib/types/ingredient'
-import type { Menu } from '$lib/types/menu'
+import { getMenu } from '#lib/getMenu.ts'
+import { getRecipes } from '#lib/getRecipes.ts'
+import { getStaples } from '#lib/getStaples.ts'
+import type { Ingredient } from '#lib/types/ingredient.ts'
+import type { Menu } from '#lib/types/menu.ts'
 
 export async function load(): Promise<{
   ingredients: Ingredient[]

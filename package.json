@@ -57,5 +57,9 @@
   },
   "overrides": {
     "eslint": "9.39.2"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.ts",
+    "#lib/*": "./src/lib/*"
   }
 }
