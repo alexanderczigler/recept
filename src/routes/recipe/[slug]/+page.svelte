@@ -63,9 +63,9 @@
   }
 </script>
 
-<a href={resolve('/recipe')} class="mx-4 mt-4 block w-fit text-sm opacity-70 hover:underline"
-  >‹ Alla recept</a
->
+<a href={resolve('/recipe')} class="mx-4 mt-4 block w-fit text-sm opacity-70 hover:underline">
+  ‹ Alla recept
+</a>
 
 <h1 class="mt-1">{recipe.title}</h1>
 
