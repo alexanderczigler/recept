@@ -76,13 +76,9 @@
   --noise: 0;
 }
 
-/* Shades follow Tailwind's sky (blues) and slate (greys) scales; the dark theme mirrors the light one.
-   Legacy variables below are still used by pages that haven't been restyled yet. */
+/* Shades follow Tailwind's sky (blues) and slate (greys) scales; the dark theme mirrors the light one. */
 :root {
   --font-sans: 'Nunito', sans-serif;
-  --link-color: var(--color-primary);
-  --link-hover-color: var(--color-link-hover);
-  --counter-color: var(--color-accent);
 }
 
 /* In a layer so daisyUI components and Tailwind utilities can override them. */
@@ -93,11 +89,11 @@
   }
 
   content a {
-    color: var(--link-color);
+    color: var(--color-primary);
   }
 
   content a:hover {
-    color: var(--link-hover-color);
+    color: var(--color-link-hover);
   }
 
   h1 {
