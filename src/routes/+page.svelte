@@ -5,7 +5,6 @@
   import { SvelteMap } from 'svelte/reactivity'
 
   const { data }: { data: PageData } = $props()
-
   const today = new Date().toISOString().split('T')[0]
 
   function resolveRecipes(slugs: string[]) {
@@ -48,7 +47,7 @@
       </p>
       {#each todayRecipes.recipes as { recipe, count } (recipe.slug)}
         <a
-          href={resolve(`/recipe/${recipe.slug}`)}
+          href={resolve(`recipe/${recipe.slug}`)}
           class="text-primary-content flex items-center gap-2 text-2xl font-bold hover:underline"
         >
           {recipe.title}
@@ -74,7 +73,7 @@
         </div>
         <div class="list-col-grow flex flex-col gap-1">
           {#each recipes as { recipe, count } (recipe.slug)}
-            <a href={resolve(`/recipe/${recipe.slug}`)} class="font-bold hover:underline">
+            <a href={resolve(`recipe/${recipe.slug}`)} class="font-bold hover:underline">
               {recipe.title}
               {#if count > 1}
                 <span class="badge badge-soft badge-sm badge-primary ml-1">{count}×</span>

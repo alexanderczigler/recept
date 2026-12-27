@@ -30,6 +30,7 @@
 
   onDestroy(() => {
     if (typeof document === 'undefined') return
+
     document.removeEventListener('visibilitychange', handleVisibilityChange)
     wakeLock?.release()
   })
@@ -63,7 +64,7 @@
   }
 </script>
 
-<a href={resolve('/recipe')} class="mx-4 mt-4 block w-fit text-sm opacity-70 hover:underline">
+<a href={resolve('recipe')} class="mx-4 mt-4 block w-fit text-sm opacity-70 hover:underline">
   ‹ Alla recept
 </a>
 
