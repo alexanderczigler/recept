@@ -62,7 +62,7 @@ A frequent request is "add this recipe" with a link (typically ica.se or koket.s
 
 Requests like "planera in X på söndag" edit `MENU` in `src/lib/getMenu.ts`:
 
-1. Remove every date before today. Keep today and future dates, then add the new ones. This also keeps past dinners out of the shopping list, which sums every recipe in `MENU`.
+1. Keep the previous 10 days (today minus 10 through yesterday) plus today and all future dates; remove anything older. Then add the new ones. The past days show up under "Tidigare" on the menu page; the shopping list ignores them.
 2. Match the request to an existing slug in `src/lib/recipes/`. If several recipes fit (e.g. two curry dishes), pick the closest and mention the alternatives in your reply.
 3. Run `npm run check` (it validates the slugs against `recipes.ts`) and commit as `menu: plan week`.
 
@@ -88,9 +88,9 @@ Requests like "planera in X på söndag" edit `MENU` in `src/lib/getMenu.ts`:
   - `src/lib/types/recipes.ts` — an **auto-generated** union of every recipe slug string (e.g. `'daal' | 'pokebowl' | ...`), used by `Menu` in `src/lib/types/menu.ts` so editors get slug typeahead/validation in `getMenu.ts`.
   - After adding/renaming/removing a recipe JSON file, run `npm run generate` (regenerates `recipes.ts` via `scripts/generateRecipeTypes.js`) — never hand-edit that file.
 - **Routes** (SvelteKit, fully prerendered — `prerender = true` and `trailingSlash = 'always'` set globally in `src/routes/+layout.ts`, static adapter with `404.html` fallback):
-  - `/` — weekly menu, splits "today" vs. upcoming by matching `Menu` dates against the current date.
+  - `/` — weekly menu: today's dinner ("Ikväll"), upcoming days, and past days folded under "Tidigare", split by comparing `Menu` dates with the current date.
   - `/recipe` — full recipe index; `/recipe/[slug]` — single recipe detail (`entries()` in `+page.ts` enumerates all slugs for prerendering).
-  - `/shoppingList` — derived view: walks every slug referenced in `Menu` (unknown slugs are silently skipped), sums ingredient quantities across recipes (matched by lowercased name + unit — same name with a different unit shows up as two lines), dedupes `pantry`/`sides` lists across recipes, and appends the `getStaples()` list. Section headings: Ingredienser, Från skafferiet (`pantry`), Valfria tillbehör (`sides`), Alltid hemma (staples).
+  - `/shoppingList` — derived view: walks every slug in `Menu` dated today or later (unknown slugs are silently skipped; "today" is the build date, since the page is prerendered), sums ingredient quantities across recipes (matched by lowercased name + unit — same name with a different unit shows up as two lines), dedupes `pantry`/`sides` lists across recipes, and appends the `getStaples()` list. Section headings: Ingredienser, Från skafferiet (`pantry`), Valfria tillbehör (`sides`), Alltid hemma (staples).
   - `/menu.ics` — prerendered iCalendar feed of `Menu` (one event per day, 16:30–18:00 Europe/Stockholm, linking to each recipe). It overrides `trailingSlash = 'never'` so the file keeps its name, and builds recipe links from a hardcoded `CANONICAL_BASE_URL` rather than `BASE_PATH` — update that constant if you deploy elsewhere.
 - **Styling**: Tailwind CSS v4 via `@tailwindcss/vite`, configured in `src/app.css` (`@import 'tailwindcss'` plus CSS variables for theme/dark mode); `tailwind.config.ts` and `postcss.config.js` are unused leftovers. Component `<style>` blocks that use Tailwind utilities need `@reference "<path-to>/app.css";` at the top (Svelte scoped styles don't see Tailwind by default).
 - **Base path**: `svelte.config.js` reads `BASE_PATH` from the environment for `kit.paths.base`, so deploys under a subpath are supported; use the `resolve()` helper from `$app/paths` for internal links rather than hardcoding `/...` hrefs.
