@@ -19,7 +19,7 @@
         </li>
         <li>
           <a
-            href={resolve('shoppingList')}
+            href={resolve('/shoppingList')}
             class={{ 'menu-active': page.route.id === '/shoppingList' }}
           >
             Veckohandling
@@ -27,7 +27,7 @@
         </li>
         <li>
           <a
-            href={resolve('recipe')}
+            href={resolve('/recipe')}
             class={{ 'menu-active': page.route.id?.startsWith('/recipe') }}
           >
             Recept
@@ -43,7 +43,7 @@
 
   <footer class="bg-base-200 mt-8 flex flex-col items-center gap-2 p-6 text-center text-sm">
     <a
-      href={resolve('menu.ics')}
+      href={resolve('/menu.ics')}
       data-sveltekit-reload
       class="link link-hover link-primary font-bold"
       title="Prenumerera på menyn i din kalender"

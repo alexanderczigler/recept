@@ -47,7 +47,7 @@
         {#each recipes as recipe (recipe.slug)}
           <li>
             <a
-              href={resolve(`recipe/${recipe.slug}`)}
+              href={resolve('/recipe/[slug]', { slug: recipe.slug as string })}
               class="list-row text-base-content hover:bg-base-300 items-center"
             >
               <span class="list-col-grow text-primary font-bold">{recipe.title}</span>

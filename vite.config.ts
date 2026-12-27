@@ -9,7 +9,8 @@ export default defineConfig({
     sveltekit({
       preprocess: vitePreprocess(),
       adapter: adapter({ fallback: '404.html' }),
-      paths: { base: process.env.BASE_PATH ?? '' }
+      // BASE_PATH must be empty or start with '/', e.g. BASE_PATH=/recept
+      paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` }
     }),
     tailwindcss()
   ],
