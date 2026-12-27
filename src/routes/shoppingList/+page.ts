@@ -13,7 +13,12 @@ export async function load(): Promise<{
 }> {
   const menu = getMenu()
   const recipes = await getRecipes()
-  const plannedRecipeSlugs = Object.values(menu).flat()
+  // Past days stay in MENU for the menu page's history, but shouldn't be shopped for.
+  // The site is prerendered, so "today" is the build date.
+  const today = new Date().toISOString().split('T')[0]
+  const plannedRecipeSlugs = Object.entries(menu)
+    .filter(([date]) => date >= today)
+    .flatMap(([, slugs]) => slugs)
 
   const ingredients: Ingredient[] = []
   const pantry: string[] = []
