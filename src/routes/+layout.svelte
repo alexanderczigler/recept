@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths'
-  import { page } from '$app/stores'
+  import { page } from '$app/state'
   import '@fontsource/nunito/400.css'
   import '@fontsource/nunito/700.css' // for font-bold
   import '../app.css'
@@ -15,12 +15,12 @@
         class="menu menu-horizontal m-0 w-full flex-nowrap justify-evenly [--menu-active-bg:var(--color-primary)] [--menu-active-fg:var(--color-primary-content)]"
       >
         <li>
-          <a href={resolve('/')} class={{ 'menu-active': $page.route.id === '/' }}>Meny</a>
+          <a href={resolve('/')} class={{ 'menu-active': page.route.id === '/' }}>Meny</a>
         </li>
         <li>
           <a
             href={resolve('shoppingList')}
-            class={{ 'menu-active': $page.route.id === '/shoppingList' }}
+            class={{ 'menu-active': page.route.id === '/shoppingList' }}
           >
             Veckohandling
           </a>
@@ -28,7 +28,7 @@
         <li>
           <a
             href={resolve('recipe')}
-            class={{ 'menu-active': $page.route.id?.startsWith('/recipe') }}
+            class={{ 'menu-active': page.route.id?.startsWith('/recipe') }}
           >
             Recept
           </a>
