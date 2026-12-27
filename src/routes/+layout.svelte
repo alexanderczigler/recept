@@ -16,15 +16,21 @@
         class="menu menu-horizontal m-0 w-full flex-nowrap justify-evenly [--menu-active-bg:var(--color-primary)] [--menu-active-fg:var(--color-primary-content)]"
       >
         <li>
-          <a href={resolve('/')} class:menu-active={$page.route.id === '/'}>Meny</a>
+          <a href={resolve('/')} class={{ 'menu-active': $page.route.id === '/' }}>Meny</a>
         </li>
         <li>
-          <a href={resolve('/shoppingList')} class:menu-active={$page.route.id === '/shoppingList'}>
+          <a
+            href={resolve('/shoppingList')}
+            class={{ 'menu-active': $page.route.id === '/shoppingList' }}
+          >
             Veckohandling
           </a>
         </li>
         <li>
-          <a href={resolve('/recipe')} class:menu-active={$page.route.id?.startsWith('/recipe')}>
+          <a
+            href={resolve('/recipe')}
+            class={{ 'menu-active': $page.route.id?.startsWith('/recipe') }}
+          >
             Recept
           </a>
         </li>

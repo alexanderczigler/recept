@@ -4,8 +4,8 @@
   import { SvelteSet } from 'svelte/reactivity'
   import type { PageData } from './$types'
 
-  export let data: PageData
-  const { recipe } = data
+  const { data }: { data: PageData } = $props()
+  const recipe = $derived(data.recipe)
 
   function capitalize(text: string) {
     return text.charAt(0).toUpperCase() + text.slice(1)
@@ -20,8 +20,8 @@
   }
 
   let wakeLock: WakeLockSentinel | null = null
-  let screenLockActive = false
-  let wakeLockSupported = false
+  let screenLockActive = $state(false)
+  let wakeLockSupported = $state(false)
 
   onMount(() => {
     wakeLockSupported = 'wakeLock' in navigator
@@ -76,9 +76,8 @@
   {#if wakeLockSupported}
     <button
       type="button"
-      class="btn btn-sm btn-primary rounded-full"
-      class:btn-outline={!screenLockActive}
-      on:click={toggleWakeLock}
+      class={['btn btn-sm btn-primary rounded-full', !screenLockActive && 'btn-outline']}
+      onclick={toggleWakeLock}
     >
       {screenLockActive ? '🔆 Skärmen hålls tänd' : '🔅 Håll skärmen tänd'}
     </button>
@@ -130,17 +129,19 @@
         <li>
           <button
             type="button"
-            class="rounded-box hover:bg-base-200 flex w-full cursor-pointer items-start gap-3 p-2 text-left"
-            class:opacity-50={doneSteps.has(i)}
+            class={[
+              'rounded-box hover:bg-base-200 flex w-full cursor-pointer items-start gap-3 p-2 text-left',
+              doneSteps.has(i) && 'opacity-50'
+            ]}
             aria-pressed={doneSteps.has(i)}
-            on:click={() => toggleStep(i)}
+            onclick={() => toggleStep(i)}
           >
             <span
               class="bg-accent text-accent-content flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-bold"
             >
               {doneSteps.has(i) ? '✓' : i + 1}
             </span>
-            <span class="pt-0.5" class:line-through={doneSteps.has(i)}>{step}</span>
+            <span class={['pt-0.5', doneSteps.has(i) && 'line-through']}>{step}</span>
           </button>
         </li>
       {/each}

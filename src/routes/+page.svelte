@@ -4,7 +4,7 @@
   import type { PageData } from './$types'
   import { SvelteMap } from 'svelte/reactivity'
 
-  export let data: PageData
+  const { data }: { data: PageData } = $props()
 
   const today = new Date().toISOString().split('T')[0]
 
@@ -26,14 +26,16 @@
     return new Date(`${date}T12:00:00`).toLocaleDateString('sv-SE', options).replace('.', '')
   }
 
-  const days = Object.entries(data.menu)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([date, slugs]) => ({ date, recipes: resolveRecipes(slugs) }))
-    .filter((item) => item.recipes.length > 0)
+  const days = $derived(
+    Object.entries(data.menu)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([date, slugs]) => ({ date, recipes: resolveRecipes(slugs) }))
+      .filter((item) => item.recipes.length > 0)
+  )
 
-  const todayRecipes = days.find((item) => item.date === today)
-  const upcomingDays = days.filter((item) => item.date > today)
-  const pastDays = days.filter((item) => item.date < today)
+  const todayRecipes = $derived(days.find((item) => item.date === today))
+  const upcomingDays = $derived(days.filter((item) => item.date > today))
+  const pastDays = $derived(days.filter((item) => item.date < today))
 </script>
 
 <h1>Meny</h1>

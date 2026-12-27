@@ -3,11 +3,11 @@
   import { SvelteSet } from 'svelte/reactivity'
   import type { PageData } from './$types'
 
-  export let data: PageData
-  const ingredients = data.ingredients as Ingredient[]
-  const pantry = data.pantry as string[]
-  const sides = data.sides as string[]
-  const staples = data.staples as string[]
+  const { data }: { data: PageData } = $props()
+  const ingredients = $derived(data.ingredients as Ingredient[])
+  const pantry = $derived(data.pantry as string[])
+  const sides = $derived(data.sides as string[])
+  const staples = $derived(data.staples as string[])
 
   // Lokal state för avkryssade ingredienser i inköpslistan
   const checkedItems: SvelteSet<string> = new SvelteSet()
@@ -21,7 +21,7 @@
     }
   }
 
-  let copied = false
+  let copied = $state(false)
 
   function capitalize(text: string) {
     return text.charAt(0).toUpperCase() + text.slice(1)
@@ -77,9 +77,9 @@
               <input
                 type="checkbox"
                 class="checkbox checkbox-sm checkbox-primary"
-                on:change={() => toggleChecked(`${name}|${unit}`)}
+                onchange={() => toggleChecked(`${name}|${unit}`)}
               />
-              <span class:checked={checkedItems.has(`${name}|${unit}`)}>
+              <span class={{ 'line-through opacity-50': checkedItems.has(`${name}|${unit}`) }}>
                 {name}
                 <span class="lowercase opacity-70">
                   ({quantity}
@@ -106,9 +106,9 @@
             <input
               type="checkbox"
               class="checkbox checkbox-sm checkbox-primary"
-              on:change={() => toggleChecked(item)}
+              onchange={() => toggleChecked(item)}
             />
-            <span class:checked={checkedItems.has(item)}>{item}</span>
+            <span class={{ 'line-through opacity-50': checkedItems.has(item) }}>{item}</span>
           </label>
         </li>
       {/each}
@@ -126,9 +126,9 @@
             <input
               type="checkbox"
               class="checkbox checkbox-sm checkbox-primary"
-              on:change={() => toggleChecked(item)}
+              onchange={() => toggleChecked(item)}
             />
-            <span class:checked={checkedItems.has(item)}>{item}</span>
+            <span class={{ 'line-through opacity-50': checkedItems.has(item) }}>{item}</span>
           </label>
         </li>
       {/each}
@@ -146,9 +146,9 @@
             <input
               type="checkbox"
               class="checkbox checkbox-sm checkbox-primary"
-              on:change={() => toggleChecked(item)}
+              onchange={() => toggleChecked(item)}
             />
-            <span class:checked={checkedItems.has(item)}>{item}</span>
+            <span class={{ 'line-through opacity-50': checkedItems.has(item) }}>{item}</span>
           </label>
         </li>
       {/each}
@@ -156,13 +156,6 @@
   </div>
 </section>
 
-<button class="btn btn-outline btn-sm btn-primary m-4" on:click={copyMarkdown}>
+<button class="btn btn-outline btn-sm btn-primary m-4" onclick={copyMarkdown}>
   {copied ? 'Kopierat!' : 'Kopiera markdown'}
 </button>
-
-<style>
-  .checked {
-    text-decoration: line-through;
-    opacity: 0.5;
-  }
-</style>
